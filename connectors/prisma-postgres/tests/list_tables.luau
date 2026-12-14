@@ -4,7 +4,7 @@ return {
 	access = {data = "read"},
 	configure = function()
 		requests = {}
-		db = {query = function(request)
+		postgres = {query = function(request)
 			table.insert(requests, request)
 			if #requests == 1 then
 				return fixture.operation({columns = {"table_schema", "table_name", "table_type"}, rows = {

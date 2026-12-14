@@ -4,7 +4,7 @@ return {
 	access = {data = "read"},
 	configure = function()
 		requests = {}
-		db = {query = function(request)
+		postgres = {query = function(request)
 			table.insert(requests, request)
 			return fixture.operation({columns = {"id", "email"}, rows = {{id = 7, email = "ada@example.com"}}, truncated = false})
 		end}

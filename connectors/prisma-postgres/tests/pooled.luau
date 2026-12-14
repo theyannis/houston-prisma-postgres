@@ -3,7 +3,7 @@ return {
 	scenario = {publisher = {}, auth_method = "", auth_config = {}, config = {host = "pooled.db.prisma.io", username = "fixture-user", password = "fixture-password"}},
 	configure = function()
 		requests = {}
-		db = {query = function(request)
+		postgres = {query = function(request)
 			table.insert(requests, request)
 			return fixture.operation({columns = {"ok"}, rows = {{ok = 1}}, truncated = false})
 		end}

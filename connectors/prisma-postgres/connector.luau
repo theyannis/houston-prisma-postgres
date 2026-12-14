@@ -43,7 +43,7 @@ local function checkParams(params: any): Params?
 end
 
 local function run(sql: string, params: Params?, readOnly: boolean, maxRows: number): Result
-	return await(db.query({sql = sql, params = params, maxRows = maxRows, readOnly = readOnly}))
+	return await(postgres.query({sql = sql, params = params, maxRows = maxRows, readOnly = readOnly}))
 end
 
 local function query(sql: string, params: Params?): Result

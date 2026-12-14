@@ -4,7 +4,7 @@ return {
 	access = {data = "read"},
 	configure = function()
 		requests = {}
-		db = {query = function(request)
+		postgres = {query = function(request)
 			table.insert(requests, request)
 			local isKeys = string.find(request.sql, "pg_constraint", 1, true) ~= nil
 			if request.params[2] == "Missing" then
